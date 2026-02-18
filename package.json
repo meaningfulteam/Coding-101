@@ -1,0 +1,11 @@
+{
+  "name": "coding-101",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "compress": "node compress.js"
+  },
+  "dependencies": {
+    "archiver": "^7.0.1"
+  }
+}
