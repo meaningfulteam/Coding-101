@@ -1,0 +1,335 @@
+/* ============================================================
+   VARIABLES GLOBALES
+   Aquí definimos los colores y espaciados que usaremos en
+   todo el sitio. Cambiar un valor aquí lo actualiza en
+   todas partes — ¡muy útil!
+============================================================ */
+:root {
+  --color-primario: #4253ff;
+  --color-primario-oscuro: #2e3fcc;
+  --color-primario-claro: #6b7bff;
+  --color-texto: #1a1a2e;
+  --color-texto-suave: #555577;
+  --color-fondo: #f5f6ff;
+  --color-blanco: #ffffff;
+  --color-borde: #dde0ff;
+
+  --espaciado-s: 0.5rem;
+  --espaciado-m: 1rem;
+  --espaciado-l: 2rem;
+  --espaciado-xl: 4rem;
+
+  --radio-borde: 12px;
+  --sombra-card: 0 4px 20px rgba(66, 83, 255, 0.1);
+  --sombra-card-hover: 0 8px 32px rgba(66, 83, 255, 0.22);
+
+  --transicion: 0.3s ease;
+}
+
+/* ============================================================
+   RESET BÁSICO
+   Quitamos los márgenes y rellenos por defecto del navegador
+   y usamos border-box para que el tamaño de los elementos
+   sea más predecible.
+============================================================ */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth; /* desplazamiento suave al hacer clic en enlaces */
+}
+
+body {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+  line-height: 1.6;
+}
+
+/* Quitamos los puntos de las listas */
+ul {
+  list-style: none;
+}
+
+/* Quitamos el subrayado de los enlaces */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* ============================================================
+   NAVEGACIÓN
+   Usamos flexbox para poner el logo a la izquierda y los
+   enlaces a la derecha en la misma línea.
+============================================================ */
+#navbar {
+  display: flex;
+  justify-content: space-between; /* logo izquierda, links derecha */
+  align-items: center;
+  padding: var(--espaciado-m) var(--espaciado-l);
+  background-color: var(--color-blanco);
+  border-bottom: 2px solid var(--color-borde);
+  position: sticky; /* la nav se queda fija al hacer scroll */
+  top: 0;
+  z-index: 100;
+}
+
+.nav-logo {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--color-primario);
+  letter-spacing: -0.5px;
+}
+
+.nav-links {
+  display: flex;
+  gap: var(--espaciado-l); /* espacio entre cada enlace */
+}
+
+/* Estado normal del enlace del nav */
+.nav-links a {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--color-texto-suave);
+  padding-bottom: 2px;
+  border-bottom: 2px solid transparent;
+  transition: color var(--transicion), border-color var(--transicion);
+}
+
+/* Estado hover: el enlace cambia de color y aparece una línea abajo */
+.nav-links a:hover {
+  color: var(--color-primario);
+  border-bottom-color: var(--color-primario);
+}
+
+/* ============================================================
+   ANIMACIÓN: FADE-IN
+   Esta animación hace que el contenido del hero aparezca
+   suavemente cuando carga la página.
+   @keyframes define los "fotogramas" de la animación.
+============================================================ */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px); /* empieza 30px más abajo */
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0); /* termina en su posición original */
+  }
+}
+
+/* ============================================================
+   SECCIÓN HERO
+   La sección principal de bienvenida con fondo de color.
+============================================================ */
+.hero {
+  background: linear-gradient(
+    135deg,
+    var(--color-primario),
+    var(--color-primario-oscuro)
+  );
+  color: var(--color-blanco);
+  padding: var(--espaciado-xl) var(--espaciado-l);
+  text-align: center;
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* El contenido del hero recibe la animación de entrada */
+.hero-content {
+  max-width: 650px;
+  animation: fadeInUp 0.8s ease both; /* aplica la animación definida arriba */
+}
+
+.hero-content h1 {
+  font-size: 2.8rem;
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: var(--espaciado-m);
+}
+
+.hero-content p {
+  font-size: 1.1rem;
+  opacity: 0.9;
+  margin-bottom: var(--espaciado-l);
+}
+
+/* Botón principal del hero */
+.btn {
+  display: inline-block;
+  background-color: var(--color-blanco);
+  color: var(--color-primario);
+  font-weight: 700;
+  padding: 0.75rem 1.75rem;
+  border-radius: 50px;
+  transition: background-color var(--transicion), transform var(--transicion);
+}
+
+.btn:hover {
+  background-color: var(--color-fondo);
+  transform: translateY(-2px); /* pequeño efecto de elevación */
+}
+
+/* ============================================================
+   SECCIÓN DE TARJETAS
+   Contenedor de las tres tarjetas de proyecto.
+============================================================ */
+.cards-section {
+  padding: var(--espaciado-xl) var(--espaciado-l);
+  max-width: 1100px;
+  margin: 0 auto; /* centrar la sección en la página */
+}
+
+.section-title {
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--color-texto);
+  margin-bottom: var(--espaciado-l);
+}
+
+/* Flexbox para poner las 3 tarjetas en una fila */
+.cards-container {
+  display: flex;
+  gap: var(--espaciado-l);
+  justify-content: center;
+}
+
+/* ============================================================
+   TARJETA INDIVIDUAL
+   Cada tarjeta tiene imagen arriba y texto abajo.
+============================================================ */
+.card {
+  background-color: var(--color-blanco);
+  border-radius: var(--radio-borde);
+  box-shadow: var(--sombra-card);
+  overflow: hidden; /* evita que la imagen se salga del border-radius */
+  flex: 1; /* cada tarjeta ocupa el mismo espacio disponible */
+  max-width: 340px;
+  transition: transform var(--transicion), box-shadow var(--transicion);
+}
+
+/* Hover en la tarjeta: se eleva y la sombra se intensifica */
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--sombra-card-hover);
+}
+
+.card-image {
+  width: 100%;
+  height: 180px;
+  object-fit: cover; /* recorta la imagen para que llene el espacio */
+}
+
+.card-body {
+  padding: var(--espaciado-m) var(--espaciado-l);
+}
+
+.card-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--color-primario);
+  margin-bottom: var(--espaciado-s);
+}
+
+.card-description {
+  font-size: 0.95rem;
+  color: var(--color-texto-suave);
+  line-height: 1.6;
+}
+
+/* ============================================================
+   FOOTER (PIE DE PÁGINA)
+   Usamos flexbox para distribuir el contenido en columna.
+============================================================ */
+#footer {
+  background-color: var(--color-texto);
+  color: var(--color-blanco);
+  padding: var(--espaciado-l);
+  margin-top: var(--espaciado-xl);
+}
+
+.footer-content {
+  display: flex;
+  flex-direction: column; /* apila los elementos verticalmente */
+  align-items: center;
+  gap: var(--espaciado-m);
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.footer-brand {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--color-primario-claro);
+}
+
+.footer-links {
+  display: flex;
+  gap: var(--espaciado-l);
+}
+
+.footer-links a {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.65);
+  transition: color var(--transicion);
+}
+
+/* Hover en los enlaces del footer */
+.footer-links a:hover {
+  color: var(--color-blanco);
+}
+
+.footer-copy {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+/* ============================================================
+   MEDIA QUERY — DISEÑO MÓVIL
+   Cuando la pantalla es menor a 768px (celulares y tablets
+   pequeñas), las tarjetas se apilan en una sola columna
+   en lugar de estar en fila.
+============================================================ */
+@media (max-width: 768px) {
+  .hero-content h1 {
+    font-size: 2rem;
+  }
+
+  /* Las tarjetas cambian de fila a columna */
+  .cards-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .card {
+    max-width: 100%;
+    width: 100%;
+  }
+
+  /* El nav también se adapta: logo y links en columna */
+  #navbar {
+    flex-direction: column;
+    gap: var(--espaciado-m);
+    text-align: center;
+  }
+
+  .footer-links {
+    flex-direction: column;
+    align-items: center;
+    gap: var(--espaciado-s);
+  }
+}
