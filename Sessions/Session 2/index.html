@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sesión 2 — JavaScript</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="index.css" />
+</head>
+<body>
+
+  <!-- ========== NAVEGACIÓN ========== -->
+  <nav id="navbar">
+    <div class="nav-logo">Coding 101</div>
+    <span class="nav-session">Sesión 2</span>
+  </nav>
+
+  <!-- ========== CONTENIDO PRINCIPAL ========== -->
+  <main>
+
+    <!-- SECCIÓN HERO -->
+    <section class="hero">
+      <div class="hero-content">
+        <h1>Fundamentos de JavaScript</h1>
+        <p>
+          En esta sesión practicarás los conceptos básicos de JavaScript
+          resolviendo ejercicios directamente en el código. Los resultados
+          aparecen en la consola del navegador.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECCIÓN INSTRUCCIONES -->
+    <section class="instructions">
+      <h2 class="section-title">Cómo abrir la consola</h2>
+      <div class="instructions-card">
+        <ul class="steps">
+          <li>
+            <strong>Windows / Linux:</strong>
+            <kbd>F12</kbd> o <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>I</kbd>
+          </li>
+          <li>
+            <strong>Mac:</strong>
+            <kbd>Cmd</kbd> + <kbd>Option</kbd> + <kbd>I</kbd>
+          </li>
+          <li>
+            <strong>Alternativa:</strong> clic derecho en la página →
+            <em>"Inspeccionar"</em> → pestaña <em>"Consola"</em>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SECCIÓN EJERCICIOS -->
+    <section class="exercises">
+      <h2 class="section-title">Ejercicios</h2>
+      <div class="cards-container">
+
+        <!-- Ejercicio 1 -->
+        <article class="card">
+          <span class="card-number">01</span>
+          <h3 class="card-title">Clasificar Edades</h3>
+          <p class="card-description">
+            Recibe un array de edades y devuelve un objeto con la cantidad
+            de menores, adultos y seniors.
+          </p>
+          <code class="card-file">ejercicio-1.js</code>
+        </article>
+
+        <!-- Ejercicio 2 -->
+        <article class="card">
+          <span class="card-number">02</span>
+          <h3 class="card-title">Calcular Total del Carrito</h3>
+          <p class="card-description">
+            Recibe un array de productos con nombre, precio y cantidad, y
+            devuelve el total a pagar.
+          </p>
+          <code class="card-file">ejercicio-2.js</code>
+        </article>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========== PIE DE PÁGINA ========== -->
+  <footer id="footer">
+    <p>Coding 101 — 2026</p>
+  </footer>
+
+  <!-- ========== SCRIPTS ========== -->
+  <script src="ejercicio-1.js"></script>
+  <script src="ejercicio-2.js"></script>
+
+</body>
+</html>
