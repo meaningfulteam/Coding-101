@@ -1,0 +1,373 @@
+/* ===========================
+   Variables de tema (Light)
+   =========================== */
+:root {
+  /* Colores — tema claro por defecto */
+  --color-fondo: #f5f5f5;
+  --color-superficie: #ffffff;
+  --color-borde: #e0e0e0;
+  --color-texto: #1a1a1a;
+  --color-texto-suave: #666666;
+  --color-acento: #0070f3;
+  --color-acento-hover: #005bb5;
+  --color-navbar: rgba(245, 245, 245, 0.85);
+
+  /* Espaciado */
+  --espaciado-s: 0.5rem;
+  --espaciado-m: 1rem;
+  --espaciado-l: 2rem;
+  --espaciado-xl: 4rem;
+
+  /* Bordes y transiciones */
+  --radio-borde: 12px;
+  --transicion: 0.3s ease;
+}
+
+/* ===========================
+   Tema oscuro — se activa con
+   la clase .dark-mode en <body>
+   =========================== */
+body.dark-mode {
+  --color-fondo: #0a0a0a;
+  --color-superficie: #111111;
+  --color-borde: #333333;
+  --color-texto: #ededed;
+  --color-texto-suave: #888888;
+  --color-navbar: rgba(10, 10, 10, 0.85);
+}
+
+/* ===========================
+   Reset
+   =========================== */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Inter", system-ui, sans-serif;
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+  line-height: 1.6;
+  transition: background-color var(--transicion), color var(--transicion);
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ===========================
+   Navegación
+   =========================== */
+#navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--espaciado-m) var(--espaciado-l);
+  background-color: var(--color-navbar);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--color-borde);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  transition: background-color var(--transicion), border-color var(--transicion);
+}
+
+.nav-logo {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: var(--espaciado-m);
+}
+
+.nav-session {
+  font-size: 0.9rem;
+  color: var(--color-texto-suave);
+  font-weight: 500;
+}
+
+/* Botón de toggle dark mode */
+.toggle-btn {
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: 8px;
+  padding: 0.4rem 0.7rem;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: background-color var(--transicion), border-color var(--transicion),
+    transform var(--transicion);
+}
+
+.toggle-btn:hover {
+  border-color: var(--color-acento);
+  transform: scale(1.1);
+}
+
+/* ===========================
+   Animación de entrada
+   =========================== */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===========================
+   Sección Hero
+   =========================== */
+.hero {
+  padding: var(--espaciado-xl) var(--espaciado-l);
+  text-align: center;
+  min-height: 35vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at 50% 0%, rgba(0, 112, 243, 0.1) 0%, transparent 60%);
+}
+
+.hero-content {
+  max-width: 620px;
+  animation: fadeInUp 0.7s ease both;
+}
+
+.hero-content h1 {
+  font-size: 2.8rem;
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: var(--espaciado-m);
+  letter-spacing: -1px;
+}
+
+.hero-content p {
+  font-size: 1.1rem;
+  color: var(--color-texto-suave);
+  line-height: 1.7;
+}
+
+/* ===========================
+   Título de sección
+   =========================== */
+.section-title {
+  text-align: center;
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin-bottom: var(--espaciado-l);
+  letter-spacing: -0.5px;
+}
+
+/* ===========================
+   Sección Productos
+   =========================== */
+.products {
+  padding: var(--espaciado-l) var(--espaciado-l) var(--espaciado-xl);
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.products-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaciado-l);
+  justify-content: center;
+}
+
+/* Tarjeta de producto */
+.product-card {
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-borde);
+  padding: var(--espaciado-l);
+  flex: 1 1 200px;
+  max-width: 220px;
+  text-align: center;
+  transition: border-color var(--transicion), transform var(--transicion),
+    background-color var(--transicion);
+}
+
+.product-card:hover {
+  border-color: var(--color-acento);
+  transform: translateY(-4px);
+}
+
+.product-icon {
+  font-size: 2.5rem;
+  margin-bottom: var(--espaciado-m);
+}
+
+.product-name {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: var(--espaciado-s);
+}
+
+.product-price {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--color-acento);
+  margin-bottom: var(--espaciado-m);
+}
+
+/* Botón "Agregar" */
+.btn-agregar {
+  display: inline-block;
+  background-color: var(--color-acento);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.5rem 1.2rem;
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--transicion), transform var(--transicion);
+}
+
+.btn-agregar:hover {
+  background-color: var(--color-acento-hover);
+  transform: scale(1.05);
+}
+
+/* ===========================
+   Sección Carrito
+   =========================== */
+.cart {
+  padding: var(--espaciado-l) var(--espaciado-l) var(--espaciado-xl);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.cart-container {
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-borde);
+  padding: var(--espaciado-l);
+  min-height: 150px;
+  display: flex;
+  flex-direction: column;
+  transition: background-color var(--transicion), border-color var(--transicion);
+}
+
+/* Mensaje de carrito vacío */
+.cart-empty {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-texto-suave);
+  font-size: 0.95rem;
+  padding: var(--espaciado-l) 0;
+}
+
+/* Lista de items del carrito */
+#cart-items {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaciado-s);
+}
+
+#cart-items li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--espaciado-s) var(--espaciado-m);
+  background-color: var(--color-fondo);
+  border-radius: 8px;
+  font-size: 0.9rem;
+  transition: background-color var(--transicion);
+}
+
+#cart-items li .item-nombre {
+  font-weight: 600;
+}
+
+#cart-items li .item-precio {
+  color: var(--color-acento);
+  font-weight: 700;
+}
+
+/* Pie del carrito */
+.cart-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: var(--espaciado-m);
+  margin-top: auto;
+  border-top: 1px solid var(--color-borde);
+}
+
+.cart-count {
+  font-size: 0.9rem;
+  color: var(--color-texto-suave);
+}
+
+.cart-total {
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+#cart-total {
+  color: var(--color-acento);
+}
+
+/* ===========================
+   Pie de página
+   =========================== */
+#footer {
+  text-align: center;
+  padding: var(--espaciado-l);
+  border-top: 1px solid var(--color-borde);
+  color: var(--color-texto-suave);
+  font-size: 0.85rem;
+  transition: border-color var(--transicion);
+}
+
+/* ===========================
+   Responsive — 768px
+   =========================== */
+@media (max-width: 768px) {
+  .hero-content h1 {
+    font-size: 2rem;
+  }
+
+  .products-grid {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .product-card {
+    max-width: 100%;
+    width: 100%;
+  }
+
+  #navbar {
+    padding: var(--espaciado-s) var(--espaciado-m);
+  }
+
+  .cart-footer {
+    flex-direction: column;
+    gap: var(--espaciado-s);
+    text-align: center;
+  }
+}

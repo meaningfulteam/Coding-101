@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sesión 3 — JavaScript & DOM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="index.css" />
+</head>
+<body>
+
+  <!-- ========== NAVEGACIÓN ========== -->
+  <nav id="navbar">
+    <div class="nav-logo">Coding 101</div>
+    <div class="nav-right">
+      <span class="nav-session">Sesión 3</span>
+      <button id="dark-mode-toggle" class="toggle-btn" aria-label="Cambiar tema">
+        🌙
+      </button>
+    </div>
+  </nav>
+
+  <!-- ========== CONTENIDO PRINCIPAL ========== -->
+  <main>
+
+    <!-- SECCIÓN HERO -->
+    <section class="hero">
+      <div class="hero-content">
+        <h1>JavaScript & el DOM</h1>
+        <p>
+          En esta sesión aprenderás a manipular el DOM con JavaScript.
+          Implementarás un toggle de modo oscuro y un carrito de compras
+          interactivo.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECCIÓN PRODUCTOS -->
+    <section class="products">
+      <h2 class="section-title">Productos</h2>
+      <div class="products-grid">
+
+        <!-- Producto 1 -->
+        <article class="product-card">
+          <div class="product-icon">💻</div>
+          <h3 class="product-name">Laptop</h3>
+          <p class="product-price">$999</p>
+          <button
+            class="btn-agregar"
+            data-nombre="Laptop"
+            data-precio="999"
+          >
+            Agregar
+          </button>
+        </article>
+
+        <!-- Producto 2 -->
+        <article class="product-card">
+          <div class="product-icon">🎧</div>
+          <h3 class="product-name">Auriculares</h3>
+          <p class="product-price">$149</p>
+          <button
+            class="btn-agregar"
+            data-nombre="Auriculares"
+            data-precio="149"
+          >
+            Agregar
+          </button>
+        </article>
+
+        <!-- Producto 3 -->
+        <article class="product-card">
+          <div class="product-icon">⌨️</div>
+          <h3 class="product-name">Teclado</h3>
+          <p class="product-price">$79</p>
+          <button
+            class="btn-agregar"
+            data-nombre="Teclado"
+            data-precio="79"
+          >
+            Agregar
+          </button>
+        </article>
+
+        <!-- Producto 4 -->
+        <article class="product-card">
+          <div class="product-icon">🖱️</div>
+          <h3 class="product-name">Mouse</h3>
+          <p class="product-price">$49</p>
+          <button
+            class="btn-agregar"
+            data-nombre="Mouse"
+            data-precio="49"
+          >
+            Agregar
+          </button>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- SECCIÓN CARRITO -->
+    <section class="cart">
+      <h2 class="section-title">Carrito de Compras</h2>
+      <div class="cart-container">
+        <ul id="cart-items">
+          <!-- Los items del carrito se agregan aquí con JavaScript -->
+        </ul>
+        <div class="cart-empty" id="cart-empty">
+          Tu carrito está vacío
+        </div>
+        <div class="cart-footer">
+          <div class="cart-count">
+            Productos: <span id="cart-count">0</span>
+          </div>
+          <div class="cart-total">
+            Total: <span id="cart-total">$0</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========== PIE DE PÁGINA ========== -->
+  <footer id="footer">
+    <p>Coding 101 — 2026</p>
+  </footer>
+
+  <!-- ========== SCRIPTS ========== -->
+  
+
+</body>
+</html>
