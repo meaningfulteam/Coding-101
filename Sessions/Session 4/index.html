@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Directory</title>
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <header>
+    <h1>User Directory</h1>
+    <p>Datos obtenidos de <a href="https://jsonplaceholder.typicode.com/users" target="_blank">jsonplaceholder.typicode.com/users</a></p>
+  </header>
+
+  <main>
+    <p id="loading" class="loading">Cargando usuarios...</p>
+    <p id="error" class="error" style="display: none;"></p>
+    <div id="users-grid" class="users-grid"></div>
+  </main>
+
+  <script src="index.js"></script>
+</body>
+</html>
