@@ -7,6 +7,21 @@
 // agregar o quitar la clase "dark-mode" del <body>.
 // Bonus: cambiar el emoji del botón entre 🌙 y ☀️.
 
+// camelCase
+// kebab-case
+// snake_case
+// PascalCase
+
+const DARK_MODE_SELECTOR = "#dark-mode-toggle";
+const DARK_MODE_CLASS = "dark-mode";
+
+const darkModeButton = document.querySelector(DARK_MODE_SELECTOR);
+
+darkModeButton.addEventListener("click", () => {
+  const isDarkMode = document.body.classList.toggle(DARK_MODE_CLASS);
+  darkModeButton.textContent = isDarkMode ? "☀️" : "🌙";
+});
+
 // ---- SECCIÓN 2: Carrito de Compras ----
 // Objetivo:
 // 1. Escuchar clics en los botones ".btn-agregar"
