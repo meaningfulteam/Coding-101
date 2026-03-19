@@ -46,6 +46,27 @@ header a {
   border-radius: 8px;
 }
 
+/* ========== Barra de búsqueda ========== */
+.search-bar {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 1rem 0.5rem;
+}
+
+.search-bar input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  border: 2px solid #ddd;
+  border-radius: 10px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.search-bar input:focus {
+  border-color: #3498db;
+}
+
 /* ========== Grid de usuarios ========== */
 .users-grid {
   display: grid;
@@ -63,6 +84,7 @@ header a {
   padding: 1.5rem;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
   transition: box-shadow 0.2s, transform 0.2s;
+  cursor: pointer;
 }
 
 .user-card:hover {
@@ -99,4 +121,87 @@ header a {
   padding-top: 0.75rem;
   color: #777;
   font-size: 0.9rem;
+}
+
+/* ========== Botón Eliminar ========== */
+.btn-delete {
+  margin-top: 0.75rem;
+  padding: 0.4rem 1rem;
+  font-size: 0.85rem;
+  color: #e74c3c;
+  background: transparent;
+  border: 1.5px solid #e74c3c;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.btn-delete:hover {
+  background: #e74c3c;
+  color: #fff;
+}
+
+/* ========== Modal ========== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.modal {
+  background: #fff;
+  border-radius: 14px;
+  padding: 2rem;
+  width: 90%;
+  max-width: 600px;
+  max-height: 80vh;
+  overflow-y: auto;
+  position: relative;
+}
+
+.modal-close {
+  position: absolute;
+  top: 0.75rem;
+  right: 1rem;
+  font-size: 1.5rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #999;
+  line-height: 1;
+}
+
+.modal-close:hover {
+  color: #333;
+}
+
+/* ========== Lista de posts ========== */
+.posts-list {
+  list-style: none;
+  margin-top: 1rem;
+}
+
+.posts-list li {
+  border-bottom: 1px solid #eee;
+  padding: 0.75rem 0;
+}
+
+.posts-list li:last-child {
+  border-bottom: none;
+}
+
+.posts-list li strong {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-size: 0.95rem;
+}
+
+.posts-list li p {
+  font-size: 0.85rem;
+  color: #666;
+  line-height: 1.4;
 }
