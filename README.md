@@ -50,7 +50,6 @@ Sessions/Session 3/
 
 The compress script picks up any folder whose name starts with "Session" automatically.
 
-## .gitignore
+Test
 
-- `node_modules/` &mdash; npm packages (re-install with `npm install`)
-- `Compressed/*.zip` &mdash; generated zips stay local and are not committed
+
