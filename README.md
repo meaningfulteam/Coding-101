@@ -39,17 +39,5 @@ The script will:
 3. Create a zip file in `Compressed/` (e.g. `Compressed/Session 1.zip`)
 4. If the zip already exists, ask for confirmation before overwriting
 
-### Adding new sessions
-
-Just create a new folder inside `Sessions/` following the naming convention:
-
-```
-Sessions/Session 2/
-Sessions/Session 3/
-```
-
-The compress script picks up any folder whose name starts with "Session" automatically.
-
-Test
 
 
